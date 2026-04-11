@@ -24,7 +24,7 @@ export const query = graphql`
           nodes: { elemMatch: { name: { eq: "Kids' Lit Illustrations" } } }
         }
       }
-      sort: { fields: menuORder, order: ASC }
+      sort: { menuOrder: ASC }
     ) {
       nodes {
         id
