@@ -1,5 +1,14 @@
 const path = require(`path`);
 
+exports.createSchemaCustomization = ({ actions: { createTypes } }) => {
+  createTypes(`
+    type WpCategory implements Node {
+      categoryHeading: String
+      categoryDescription: String
+    }
+  `);
+};
+
 exports.createPages = async ({
   actions: { createPage },
   graphql,
@@ -13,6 +22,8 @@ exports.createPages = async ({
           name
           id
           slug
+          categoryHeading
+          categoryDescription
           projects {
             nodes {
               id
@@ -49,7 +60,7 @@ exports.createPages = async ({
   }
 
   const filteredProjectsPageTemplate = path.resolve(
-    `${__dirname}/src/templates/filteredProjectsPage.js`
+    `${__dirname}/src/templates/filteredProjectsPage.js`,
   );
 
   categories.data.allWpCategory.nodes.forEach((category) => {
@@ -87,7 +98,7 @@ exports.createPages = async ({
   }
 
   const projectPageTemplate = path.resolve(
-    `${__dirname}/src/templates/projectPage.js`
+    `${__dirname}/src/templates/projectPage.js`,
   );
 
   projects.data.allWpProject.nodes.forEach((project) => {
@@ -114,7 +125,7 @@ exports.createPages = async ({
   }
 
   const aboutPageTemplate = path.resolve(
-    `${__dirname}/src/templates/aboutPage.js`
+    `${__dirname}/src/templates/aboutPage.js`,
   );
 
   if (aboutPage.data?.wpPage) {
@@ -142,7 +153,7 @@ exports.createPages = async ({
   }
 
   const downloadablePDFPageTemplate = path.resolve(
-    `${__dirname}/src/templates/pdfDownloadPage.js`
+    `${__dirname}/src/templates/pdfDownloadPage.js`,
   );
 
   if (downloadablePDFPage.data?.wpPage) {

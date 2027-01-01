@@ -4,13 +4,18 @@ import { useLocation } from "@reach/router";
 import { graphql } from "gatsby";
 import { PropTypes } from "prop-types";
 import ImageGrid from "../components/imageGrid";
+import CategoryIntro from "../components/categoryIntro";
 
 const Index = ({ data }) => {
   const location = useLocation();
-  const { allWpProject } = data;
+  const { allWpProject, wpCategory } = data;
 
   return (
     <Layout location={location}>
+      <CategoryIntro
+        heading={wpCategory?.categoryHeading}
+        description={wpCategory?.categoryDescription}
+      />
       <ImageGrid projects={allWpProject}></ImageGrid>
     </Layout>
   );
@@ -18,6 +23,10 @@ const Index = ({ data }) => {
 
 export const query = graphql`
   query HomePageQuery {
+    wpCategory(name: { eq: "Picture Book Worlds" }) {
+      categoryHeading
+      categoryDescription
+    }
     allWpProject(
       filter: {
         categories: {
@@ -56,6 +65,10 @@ export const query = graphql`
 
 Index.propTypes = {
   data: PropTypes.shape({
+    wpCategory: PropTypes.shape({
+      categoryHeading: PropTypes.string,
+      categoryDescription: PropTypes.string,
+    }),
     allWpProject: PropTypes.shape({
       nodes: PropTypes.arrayOf(
         PropTypes.shape({

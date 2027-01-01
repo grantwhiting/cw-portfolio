@@ -43,6 +43,25 @@
 		  $gallery_image_field_config
     );
 
+    // register category Pods term meta fields
+    register_graphql_field( 'Category', 'categoryHeading', [
+      'type' => 'String',
+      'description' => __( 'Category page heading' ),
+      'resolve' => function( $term ) {
+        $value = get_term_meta( $term->databaseId, 'category_heading', true );
+        return empty( $value ) ? null : $value;
+      }
+    ] );
+
+    register_graphql_field( 'Category', 'categoryDescription', [
+      'type' => 'String',
+      'description' => __( 'Category page paragraph' ),
+      'resolve' => function( $term ) {
+        $value = get_term_meta( $term->databaseId, 'category_description', true );
+        return empty( $value ) ? null : $value;
+      }
+    ] );
+
     // mail stuff
     add_action( 'phpmailer_init', 'send_smtp_email' );
     function send_smtp_email( $phpmailer ) {
