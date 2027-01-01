@@ -1,5 +1,14 @@
 const path = require(`path`);
 
+exports.createSchemaCustomization = ({ actions: { createTypes } }) => {
+  createTypes(`
+    type WpCategory implements Node {
+      categoryHeading: String
+      categoryDescription: String
+    }
+  `);
+};
+
 exports.createPages = async ({
   actions: { createPage },
   graphql,
@@ -13,6 +22,8 @@ exports.createPages = async ({
           name
           id
           slug
+          categoryHeading
+          categoryDescription
           projects {
             nodes {
               id
@@ -49,7 +60,7 @@ exports.createPages = async ({
   }
 
   const filteredProjectsPageTemplate = path.resolve(
-    `${__dirname}/src/templates/filteredProjectsPage.js`
+    `${__dirname}/src/templates/filteredProjectsPage.js`,
   );
 
   categories.data.allWpCategory.nodes.forEach((category) => {
@@ -87,7 +98,7 @@ exports.createPages = async ({
   }
 
   const projectPageTemplate = path.resolve(
-    `${__dirname}/src/templates/projectPage.js`
+    `${__dirname}/src/templates/projectPage.js`,
   );
 
   projects.data.allWpProject.nodes.forEach((project) => {
@@ -101,7 +112,7 @@ exports.createPages = async ({
   // Pages
   const aboutPage = await graphql(`
     {
-      wpPage(title: { eq: "About" }) {
+      wpPage(uri: { eq: "/about/" }) {
         id
         uri
         content
@@ -114,14 +125,18 @@ exports.createPages = async ({
   }
 
   const aboutPageTemplate = path.resolve(
-    `${__dirname}/src/templates/aboutPage.js`
+    `${__dirname}/src/templates/aboutPage.js`,
   );
 
-  createPage({
-    path: aboutPage.data.wpPage.uri,
-    component: aboutPageTemplate,
-    context: aboutPage.data.wpPage,
-  });
+  if (aboutPage.data?.wpPage) {
+    createPage({
+      path: aboutPage.data.wpPage.uri,
+      component: aboutPageTemplate,
+      context: aboutPage.data.wpPage,
+    });
+  } else {
+    reporter.warn('No WP page titled "About" found; skipping About page');
+  }
 
   const downloadablePDFPage = await graphql(`
     {
@@ -138,12 +153,16 @@ exports.createPages = async ({
   }
 
   const downloadablePDFPageTemplate = path.resolve(
-    `${__dirname}/src/templates/pdfDownloadPage.js`
+    `${__dirname}/src/templates/pdfDownloadPage.js`,
   );
 
-  createPage({
-    path: downloadablePDFPage.data.wpPage.uri,
-    component: downloadablePDFPageTemplate,
-    context: downloadablePDFPage.data.wpPage,
-  });
+  if (downloadablePDFPage.data?.wpPage) {
+    createPage({
+      path: downloadablePDFPage.data.wpPage.uri,
+      component: downloadablePDFPageTemplate,
+      context: downloadablePDFPage.data.wpPage,
+    });
+  } else {
+    reporter.warn("No WP page matching /pdf/i found; skipping PDF page");
+  }
 };

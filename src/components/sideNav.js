@@ -61,11 +61,7 @@ const SideNav = ({ onToggleMobileNav }) => {
   `);
 
   const filteredCategories = categories
-    .filter(
-      (category) =>
-        category.name !== "Uncategorized" &&
-        category.name !== "Kids' Lit Illustrations"
-    )
+    .filter((category) => category.name !== "Uncategorized")
     .sort((a, b) => parseInt(a.description) - parseInt(b.description));
 
   const filterNavItems = filteredCategories.map((category) => (
@@ -104,7 +100,6 @@ const SideNav = ({ onToggleMobileNav }) => {
         />
       </div>
       <ul className="pt-3 space-y-1 md:mt-6">
-        <SideNavItem to="/">Kids' Lit Illustrations</SideNavItem>
         {filterNavItems}
         <SideNavItem to="/about/">About</SideNavItem>
       </ul>

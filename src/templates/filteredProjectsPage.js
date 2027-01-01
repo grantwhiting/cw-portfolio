@@ -1,15 +1,20 @@
 import React from "react";
 import Layout from "../components/layout";
 import ImageGrid from "../components/imageGrid";
+import CategoryIntro from "../components/categoryIntro";
 import PropTypes from "prop-types";
 import { useLocation } from "@reach/router";
 
 const FilteredProjectsPage = ({ pageContext }) => {
   const location = useLocation();
-  const { projects } = pageContext;
+  const { projects, categoryHeading, categoryDescription } = pageContext;
 
   return (
     <Layout location={location}>
+      <CategoryIntro
+        heading={categoryHeading}
+        description={categoryDescription}
+      />
       <ImageGrid projects={projects}></ImageGrid>
     </Layout>
   );
@@ -20,6 +25,8 @@ FilteredProjectsPage.propTypes = {
     name: PropTypes.string,
     id: PropTypes.string,
     slug: PropTypes.string,
+    categoryHeading: PropTypes.string,
+    categoryDescription: PropTypes.string,
     projects: PropTypes.shape({
       nodes: PropTypes.arrayOf(
         PropTypes.shape({
