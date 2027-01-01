@@ -101,10 +101,10 @@ const SideNav = ({ onToggleMobileNav }) => {
       </div>
       <ul className="pt-3 space-y-1 md:mt-6">
         {filterNavItems}
-        <SideNavItem to="/about/">About</SideNavItem>
+        <SideNavItem to="/about/">Meet Courtney</SideNavItem>
       </ul>
       <ModalProvider>
-        <ContactFormCTA>Contact</ContactFormCTA>
+        <ContactFormCTA>Send a Note</ContactFormCTA>
       </ModalProvider>
       <Link
         to="https://www.instagram.com/bycourtneywhiting/"
