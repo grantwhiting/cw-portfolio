@@ -63,7 +63,10 @@
     ] );
 
     // mail stuff
-    add_action( 'phpmailer_init', 'send_smtp_email' );
+    // only use SMTP when credentials are defined (e.g. in wp-config.php)
+    if ( defined( 'SMTP_HOST' ) ) {
+      add_action( 'phpmailer_init', 'send_smtp_email' );
+    }
     function send_smtp_email( $phpmailer ) {
       $phpmailer->isSMTP();
       $phpmailer->Host       = SMTP_HOST;
@@ -155,18 +158,22 @@
           update_field($acf_key, $sanitized_data[$field_key], $form_submission);
         }
 
-        // send email
-        // $contactName = $sanitized_data['name'];
-        // $contactEmail = $sanitized_data['email'];
-        // $contactMessage = $sanitized_data['message'];
+        // send email notification
+        $contact_to = defined( 'CONTACT_TO_EMAIL' ) ? CONTACT_TO_EMAIL : 'hello@courtneywhiting.com';
+        $mail_body = "Name: " . $sanitized_data['name'] . "\n"
+          . "Email: " . $sanitized_data['email'] . "\n\n"
+          . $sanitized_data['message'];
+        $mail_headers = array(
+          'Content-Type: text/plain; charset=UTF-8',
+          'Reply-To: ' . $sanitized_data['name'] . ' <' . $sanitized_data['email'] . '>'
+        );
 
-        // $to = 'whiting.grant@gmail.com';
-        // $subject = 'Work inquiry message: ' . $contactName;
-        // $headers = 'From: '. $contactEmail . "\r\n" .
-        // 'Reply-To: ' . $contactEmail . "\r\n";
-        // wp_mail( $to, $subject, strip_tags( $contactMessage ), $headers );
-
-        wp_mail("hello@courtneywhiting.com", "Subject", "Message");
+        wp_mail(
+          $contact_to,
+          'Work inquiry message: ' . $sanitized_data['name'],
+          $mail_body,
+          $mail_headers
+        );
 
         return [
           'success' => true,
