@@ -101,7 +101,7 @@ exports.createPages = async ({
   // Pages
   const aboutPage = await graphql(`
     {
-      wpPage(title: { eq: "About" }) {
+      wpPage(uri: { eq: "/about/" }) {
         id
         uri
         content
@@ -117,11 +117,15 @@ exports.createPages = async ({
     `${__dirname}/src/templates/aboutPage.js`
   );
 
-  createPage({
-    path: aboutPage.data.wpPage.uri,
-    component: aboutPageTemplate,
-    context: aboutPage.data.wpPage,
-  });
+  if (aboutPage.data?.wpPage) {
+    createPage({
+      path: aboutPage.data.wpPage.uri,
+      component: aboutPageTemplate,
+      context: aboutPage.data.wpPage,
+    });
+  } else {
+    reporter.warn('No WP page titled "About" found; skipping About page');
+  }
 
   const downloadablePDFPage = await graphql(`
     {
@@ -141,9 +145,13 @@ exports.createPages = async ({
     `${__dirname}/src/templates/pdfDownloadPage.js`
   );
 
-  createPage({
-    path: downloadablePDFPage.data.wpPage.uri,
-    component: downloadablePDFPageTemplate,
-    context: downloadablePDFPage.data.wpPage,
-  });
+  if (downloadablePDFPage.data?.wpPage) {
+    createPage({
+      path: downloadablePDFPage.data.wpPage.uri,
+      component: downloadablePDFPageTemplate,
+      context: downloadablePDFPage.data.wpPage,
+    });
+  } else {
+    reporter.warn("No WP page matching /pdf/i found; skipping PDF page");
+  }
 };

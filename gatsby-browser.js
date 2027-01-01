@@ -3,6 +3,7 @@ import React from "react";
 import { ApolloProvider } from "react-apollo";
 import { client } from "./src/contexts/apollo-context";
 
+import "./src/scss/wp-block-library.css";
 import "./src/scss/index.scss";
 
 export const wrapRootElement = ({ element }) => (

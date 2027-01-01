@@ -21,7 +21,7 @@ export const query = graphql`
     allWpProject(
       filter: {
         categories: {
-          nodes: { elemMatch: { name: { eq: "Kids' Lit Illustrations" } } }
+          nodes: { elemMatch: { name: { eq: "Picture Book Worlds" } } }
         }
       }
       sort: { menuOrder: ASC }
@@ -73,18 +73,18 @@ Index.propTypes = {
               nodes: PropTypes.arrayOf(
                 PropTypes.shape({
                   name: PropTypes.string,
-                })
+                }),
               ),
-            })
+            }),
           ),
           categories: PropTypes.shape({
             nodes: PropTypes.arrayOf(
               PropTypes.shape({
                 name: PropTypes.string,
-              })
+              }),
             ),
           }),
-        })
+        }),
       ),
     }),
   }),
